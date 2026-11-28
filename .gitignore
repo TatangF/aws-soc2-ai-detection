@@ -1,7 +1,49 @@
+# Python & Environnements virtuels
 .venv/
+venv/
 __pycache__/
-.env
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Infrastructure as Code (Terraform / AWS)
 .terraform/
+.terraform.lock.hcl.bak
 *.tfstate
 *.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets, Cl?s & Fichiers sensibles
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+
+# Donn?es brutes & Logs
 data/raw/
+*.log
+
+# Syst?me & ?diteurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
