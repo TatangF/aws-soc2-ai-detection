@@ -1,0 +1,37 @@
+# Comportement par defaut (normalisation LF)
+* text=auto eol=lf
+
+# Infrastructure as Code (Terraform / HCL)
+*.tf text eol=lf
+*.tfvars text eol=lf
+*.hcl text eol=lf
+
+# Python & Configuration / CI
+*.py text eol=lf
+*.pyi text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Scripts & Documentation
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Scripts Windows (CRLF requis)
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Fichiers binaires (ne pas alterer)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.parquet binary
