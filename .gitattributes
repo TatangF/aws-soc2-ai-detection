@@ -1,4 +1,4 @@
-# Comportement par defaut (normalisation LF)
+# Default behavior (LF normalization)
 * text=auto eol=lf
 
 # Infrastructure as Code (Terraform / HCL)
@@ -21,12 +21,12 @@
 *.md text eol=lf
 *.txt text eol=lf
 
-# Scripts Windows (CRLF requis)
+# Windows scripts (CRLF required)
 *.ps1 text eol=crlf
 *.bat text eol=crlf
 *.cmd text eol=crlf
 
-# Fichiers binaires (ne pas alterer)
+# Binary files (do not alter)
 *.png binary
 *.jpg binary
 *.jpeg binary

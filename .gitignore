@@ -1,4 +1,4 @@
-# Python & Environnements virtuels
+# Python & Virtual environments
 .venv/
 venv/
 __pycache__/
@@ -28,7 +28,7 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Secrets, Cl?s & Fichiers sensibles
+# Secrets, Keys & Sensitive files
 .env
 .env.*
 !.env.example
@@ -38,11 +38,11 @@ override.tf.json
 *.pfx
 credentials
 
-# Donn?es brutes & Logs
+# Raw data & Logs
 data/raw/
 *.log
 
-# Syst?me & ?diteurs
+# System & Editors
 .DS_Store
 Thumbs.db
 .vscode/
