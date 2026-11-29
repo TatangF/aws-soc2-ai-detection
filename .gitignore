@@ -1,31 +1,32 @@
-# Byte-compiled / optimized / DLL files
+# Python virtual environment & caches
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class
-*.pyd
 
-# Virtual environments & packaging
-.venv/
-venv/
-ENV/
-env/
-*.egg-info/
-dist/
-build/
-.eggs/
-pip-wheel-metadata/
-
-# Testing, coverage & linters
 .pytest_cache/
-.coverage
-coverage.xml
-htmlcov/
-.tox/
-.nox/
-.mypy_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
 
-# Environment variables & local secrets (SOC2 hygiene)
+
+htmlcov/
+.ipynb_checkpoints/
+
+# Terraform
+.terraform/
+.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+
+# Secrets, environment & private keys
 .env
 .env.*
 !.env.example
@@ -33,39 +34,14 @@ htmlcov/
 *.key
 *.p12
 *.pfx
-*.jks
-*.keystore
-*.crt
-*.cer
-*.der
-*.tfstate
-*.tfstate.*
-*.tfvars
-!*.tfvars.example
-.terraform/
-.aws/credentials
-credentials.json
-service-account*.json
-*secret*
-*credentials*
 
-# pre-commit & gitleaks local artifacts
-.pre-commit-config.yaml.bak
-gitleaks-report.json
+# Raw data & logs
+data/raw/
+*.log
 
-# IDEs, editors & OS artifacts
+# OS & IDE
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-Thumbs.db
-Desktop.ini
-.DS_Store
 
-# Temporary & scratch files
-*.tmp
-*.temp
-*.bak
-*.log
-test.txt
