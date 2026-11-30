@@ -49,27 +49,28 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-resource "aws_security_group" "closed" {
-  name        = "${var.project_prefix}-closed-sg"
-  description = "Security group ferme sans regle entrante"
-  vpc_id      = aws_vpc.main.id
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "${var.project_prefix}-closed-sg"
-  }
-}
-
 resource "aws_default_security_group" "default" {
   vpc_id = aws_vpc.main.id
 
   tags = {
     Name = "${var.project_prefix}-default-sg-empty"
+  }
+}
+
+resource "aws_security_group" "closed" {
+  name        = "${var.project_prefix}-closed-sg"
+  description = "Security group ferme sans regle entrante et sortie HTTPS restreinte pour SSM"
+  vpc_id      = aws_vpc.main.id
+
+  egress {
+    description = "HTTPS sortant (443) vers le CIDR du VPC / endpoints SSM"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  tags = {
+    Name = "${var.project_prefix}-closed-sg"
   }
 }
