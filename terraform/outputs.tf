@@ -22,3 +22,13 @@ output "closed_security_group_id" {
   description = "Identifiant du security group ferme"
   value       = module.network.closed_security_group_id
 }
+
+output "logs_bucket_name" {
+  description = "Nom du bucket de logs CloudTrail"
+  value       = module.audit_logging.logs_bucket_name
+}
+
+output "trail_name" {
+  description = "Nom du trail CloudTrail"
+  value       = module.audit_logging.trail_name
+}
