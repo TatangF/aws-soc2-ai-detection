@@ -30,6 +30,7 @@ module "audit_logging" {
   source = "./modules/audit_logging"
 
   project_prefix            = var.project_prefix
+  aws_region                = var.aws_region
   force_destroy_logs_bucket = true
 }
 

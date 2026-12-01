@@ -1,4 +1,6 @@
 data "aws_caller_identity" "current" {}
+data "aws_partition" "current" {}
+
 
 resource "random_id" "logs_bucket_suffix" {
   byte_length = 4
@@ -42,28 +44,7 @@ resource "aws_s3_bucket_versioning" "logs" {
 }
 
 data "aws_iam_policy_document" "logs_bucket_policy" {
-  statement {
-    sid    = "DenyInsecureTransport"
-    effect = "Deny"
 
-    principals {
-      type        = "*"
-      identifiers = ["*"]
-    }
-
-    actions = ["s3:*"]
-
-    resources = [
-      aws_s3_bucket.logs.arn,
-      "${aws_s3_bucket.logs.arn}/*",
-    ]
-
-    condition {
-      test     = "Bool"
-      variable = "aws:SecureTransport"
-      values   = ["false"]
-    }
-  }
 
   statement {
     sid    = "AWSCloudTrailAclCheck"
@@ -76,6 +57,14 @@ data "aws_iam_policy_document" "logs_bucket_policy" {
 
     actions   = ["s3:GetBucketAcl"]
     resources = [aws_s3_bucket.logs.arn]
+
+    condition {
+      test     = "ArnEquals"
+      variable = "aws:SourceArn"
+      values = [
+        "arn:${data.aws_partition.current.partition}:cloudtrail:${var.aws_region}:${data.aws_caller_identity.current.account_id}:trail/${var.project_prefix}-trail",
+      ]
+    }
   }
 
   statement {
@@ -97,6 +86,14 @@ data "aws_iam_policy_document" "logs_bucket_policy" {
       test     = "StringEquals"
       variable = "s3:x-amz-acl"
       values   = ["bucket-owner-full-control"]
+    }
+
+    condition {
+      test     = "ArnEquals"
+      variable = "aws:SourceArn"
+      values = [
+        "arn:${data.aws_partition.current.partition}:cloudtrail:${var.aws_region}:${data.aws_caller_identity.current.account_id}:trail/${var.project_prefix}-trail",
+      ]
     }
   }
 }

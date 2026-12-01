@@ -8,3 +8,8 @@ variable "force_destroy_logs_bucket" {
   type        = bool
   default     = true
 }
+
+variable "aws_region" {
+  description = "Région AWS de déploiement"
+  type        = string
+}
