@@ -205,4 +205,6 @@ resource "aws_s3_bucket_logging" "cloudtrail_logs" {
 
   target_bucket = aws_s3_bucket.access_logs.id
   target_prefix = "s3-access-logs/"
+
+  depends_on = [aws_s3_bucket_policy.logs]
 }
