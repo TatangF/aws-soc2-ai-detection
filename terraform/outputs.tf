@@ -32,3 +32,9 @@ output "trail_name" {
   description = "Nom du trail CloudTrail"
   value       = module.audit_logging.trail_name
 }
+
+
+output "cloudtrail_access_logs_bucket_name" {
+  description = "Nom du bucket S3 dédié aux access logs du bucket CloudTrail"
+  value       = module.audit_logging.cloudtrail_access_logs_bucket_name
+}

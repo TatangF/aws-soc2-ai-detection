@@ -43,6 +43,7 @@ resource "aws_s3_bucket_versioning" "logs" {
   }
 }
 
+
 data "aws_iam_policy_document" "logs_bucket_policy" {
 
 
@@ -120,3 +121,88 @@ resource "aws_cloudtrail" "main" {
   }
 }
 
+# --- Bucket dédié aux S3 server access logs du bucket CloudTrail ---
+
+resource "random_id" "access_logs_bucket_suffix" {
+  byte_length = 4
+}
+
+resource "aws_s3_bucket" "access_logs" {
+  bucket        = "${var.project_prefix}-cloudtrail-access-logs-${random_id.access_logs_bucket_suffix.hex}"
+  force_destroy = var.force_destroy_logs_bucket
+
+  tags = {
+    Name    = "${var.project_prefix}-cloudtrail-access-logs"
+    Project = var.project_prefix
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "access_logs" {
+  bucket = aws_s3_bucket.access_logs.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "access_logs" {
+  bucket = aws_s3_bucket.access_logs.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "access_logs" {
+  bucket = aws_s3_bucket.access_logs.id
+
+  depends_on = [aws_s3_bucket_public_access_block.access_logs]
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "AllowS3ServerAccessLogging"
+        Effect = "Allow"
+        Principal = {
+          Service = "logging.s3.amazonaws.com"
+        }
+        Action   = "s3:PutObject"
+        Resource = "${aws_s3_bucket.access_logs.arn}/*"
+        Condition = {
+          ArnLike = {
+            "aws:SourceArn" = aws_s3_bucket.logs.arn
+          }
+          StringEquals = {
+            "aws:SourceAccount" = data.aws_caller_identity.current.account_id
+          }
+        }
+      },
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.access_logs.arn,
+          "${aws_s3_bucket.access_logs.arn}/*"
+        ]
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "false"
+          }
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_s3_bucket_logging" "cloudtrail_logs" {
+  bucket = aws_s3_bucket.logs.id
+
+  target_bucket = aws_s3_bucket.access_logs.id
+  target_prefix = "s3-access-logs/"
+}
